@@ -51,8 +51,8 @@ Go through the table "By hand" in [TEST-CASES.md](TEST-CASES.md) on the live add
 
 - **Render sleeps** after 15 quiet minutes and needs about a minute to wake up. Weekly emails and scheduled checks wait
   until it is awake.
-- **Render's free server has 512 MB of memory and a small share of a processor.** The largest submission (2 MB) needed about
-  510 MB on Linux, but only with the options in `npm start`, so do not start the API without them. It takes 15 seconds on a normal
+- **Render's free server has 512 MB of memory and a small share of a processor.** The largest submission (2 MB) needs about
+  450 MB on Linux, but only with the options in `npm start` and `MALLOC_ARENA_MAX=1`, so do not start the API without them. It takes 15 seconds on a normal
   computer and can take minutes there. Ordinary submissions are much quicker.
 - **Render gives 750 hours a month** for all free services of an account together.
 - **Live rooms need one API process**, so do not run two.

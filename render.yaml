@@ -20,6 +20,9 @@ services:
         value: "24"
       - key: NODE_ENV
         value: production
+      # One memory pool instead of one for each thread: about 20 MB less for a large submission.
+      - key: MALLOC_ARENA_MAX
+        value: "1"
       # Three proxies stand in front of the app on Render. With fewer, the rate limits would count
       # Render's own addresses instead of the visitor's.
       - key: TRUST_PROXY

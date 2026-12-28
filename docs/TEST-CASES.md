@@ -52,7 +52,7 @@ of them also use free Gemini requests.
 
 ## Memory
 
-The free server has 512 MB. `node --liftoff-only --max-semi-space-size=8 scripts/measure-memory.ts` checks the largest
+The free server has 512 MB. `node --liftoff-only --max-semi-space-size=8 --optimize-for-size scripts/measure-memory.ts` checks the largest
 submission that is allowed, 2 MB in twelve languages: 456 MB at most, on 28 December 2026. GitHub Actions repeats it in
 a container that has only 512 MB.
 

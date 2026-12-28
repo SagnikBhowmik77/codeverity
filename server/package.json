@@ -8,7 +8,7 @@
   },
   "main": "src/index.ts",
   "scripts": {
-    "start": "node --liftoff-only --max-semi-space-size=8 src/index.ts",
+    "start": "node --liftoff-only --max-semi-space-size=8 --optimize-for-size src/index.ts",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },

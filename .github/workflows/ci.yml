@@ -74,7 +74,7 @@ jobs:
         run: |
           for view in "" health; do
             docker run --rm --memory 512m --memory-swap 512m -v "$PWD/server/scripts:/app/scripts:ro" codeverity-api \
-              node --liftoff-only --max-semi-space-size=8 scripts/measure-memory.ts mixed 512 $view
+              node --liftoff-only --max-semi-space-size=8 --optimize-for-size scripts/measure-memory.ts mixed 512 $view
           done
       - name: Both answer
         run: |

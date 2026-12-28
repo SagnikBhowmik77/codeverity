@@ -1,6 +1,6 @@
 // The most memory that the largest allowed submission can need, with the whole server loaded.
 // Free hosting has 512 MB. Run it with the same options as "npm start":
-//   node --liftoff-only --max-semi-space-size=8 scripts/measure-memory.ts [language ending, or "mixed"] [limit in MB] [health]
+//   node --liftoff-only --max-semi-space-size=8 --optimize-for-size scripts/measure-memory.ts [language ending, or "mixed"] [limit in MB] [health]
 import '../src/app.ts';
 import { createChecker } from '../src/analysis/checker.ts';
 import { languageOf } from '../src/languages.ts';
