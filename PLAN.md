@@ -340,7 +340,7 @@ are decided in `client/app/globals.css` and `client/tailwind.config.ts`. Illustr
 - [x] Docker (advanced): both images built and answered on GitHub, 2026-12-28
 - [x] Full test pass, sample test cases: 205 tests in a clean copy, [docs/TEST-CASES.md](docs/TEST-CASES.md)
 - [x] Memory: the largest submission needed 3.5 GB, which would have stopped the free server (512 MB). Now 456 MB
-- [ ] Deployed web app and API
+- [x] Deployed web app and API: https://codeverity.vercel.app and https://codeverity-api.onrender.com, checked with `server/scripts/live-site.ts`, 2026-12-29
 - [x] API documentation, database schema document, README (a test fails when a route or table is missing)
 - [ ] Demo video, 3-5 minutes (length set by the brief): the script is [docs/VIDEO.md](docs/VIDEO.md)
 
