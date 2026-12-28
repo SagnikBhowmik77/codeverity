@@ -5,8 +5,9 @@ services:
     name: codeverity-api
     runtime: node
     plan: free
-    # The nearest region to the Supabase project in Ireland.
-    region: frankfurt
+    # In the US because Gemini refuses requests from some other regions. Of the US regions, this one is
+    # the nearest to the Supabase project in Ireland.
+    region: virginia
     rootDir: server
     buildCommand: npm ci --omit=dev
     startCommand: npm start
