@@ -28,8 +28,13 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: server/package-lock.json
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
       - run: npm ci
+      # The tests run the Python exercises with the Pyodide of the web app.
+      - run: npm ci --ignore-scripts
+        working-directory: client
       - run: npm run typecheck
       - run: npm test
 
