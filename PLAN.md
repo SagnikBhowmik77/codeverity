@@ -29,7 +29,7 @@ Java and C++ get metrics and AI review, but lighter static checks than JS/TS and
 ### Step 1: setup and accounts
 - [x] Database: profiles, projects, reviews, review files, review findings
 - [x] Sign up, login, logout
-- [ ] Forgot password (built; tick once a real reset email has been followed)
+- [x] Forgot password: a real reset email followed on the live site, 2026-12-29
 - [x] Email confirmation: on since 2026-12-29, through Brevo; a real sign-up on the live site followed its link
 - [x] Profile management
 - [x] Dark and light themes (advanced)
