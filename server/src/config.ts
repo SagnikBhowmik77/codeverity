@@ -17,7 +17,7 @@ export const config = {
   port: numberOr(process.env.PORT, 8810),
   // Browser origins allowed to call the API (comma-separated).
   clientOrigins: (text(process.env.CLIENT_ORIGIN) || 'http://localhost:5270').split(',').map((s) => s.trim()).filter(Boolean),
-  // Behind Render's proxy this must be 1 so rate limits see the visitor's own address.
+  // How many proxies stand in front of the app (three on Render), so that rate limits see the visitor's own address.
   trustProxy: numberOr(process.env.TRUST_PROXY, 0),
   requestsPerMinute: numberOr(process.env.REQUESTS_PER_MINUTE, 120),
   submissionsPerMinute: numberOr(process.env.SUBMISSIONS_PER_MINUTE, 10),

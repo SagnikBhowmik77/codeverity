@@ -22,8 +22,9 @@ Keep `SECRETS_KEY` and the two `VAPID` keys as they are: they protect data that 
 ## 2. The API on Render
 
 1. **New → Blueprint**, and choose the repository. Render reads `render.yaml`.
-2. Fill in what it asks for, from `server/.env`. For `CLIENT_ORIGIN` and `APP_URL` enter `https://example.com` for now.
-   Leave empty what you do not use.
+2. For `CLIENT_ORIGIN` and `APP_URL` enter `https://example.com` for now, leave the keys empty, and deploy.
+   Then open **Environment → Edit → Add variable ▾ → Import from .env** and paste the keys from `server/.env` at once,
+   without `PORT` and `CLIENT_ORIGIN`.
 3. Open `https://<service>.onrender.com/api/health`. It has to say `"ok":true` and `"supabase":true`.
 
 ## 3. The web app on Vercel
@@ -50,8 +51,8 @@ Go through the table "By hand" in [TEST-CASES.md](TEST-CASES.md) on the live add
 
 - **Render sleeps** after 15 quiet minutes and needs about a minute to wake up. Weekly emails and scheduled checks wait
   until it is awake.
-- **Render's free server has 512 MB of memory and a small share of a processor.** The largest submission (2 MB) needs about
-  460 MB, but only with the options in `npm start`, so do not start the API without them. It takes 15 seconds on a normal
+- **Render's free server has 512 MB of memory and a small share of a processor.** The largest submission (2 MB) needed about
+  510 MB on Linux, but only with the options in `npm start`, so do not start the API without them. It takes 15 seconds on a normal
   computer and can take minutes there. Ordinary submissions are much quicker.
 - **Render gives 750 hours a month** for all free services of an account together.
 - **Live rooms need one API process**, so do not run two.

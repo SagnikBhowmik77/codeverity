@@ -1,179 +1,224 @@
 # CodeVerity
 
-An AI code reviewer that proves its findings and teaches you to stop repeating them.
-Paste code, upload files or give the link of a pull request. CodeVerity checks it with real tools (ESLint, Ruff and its own
-rules), then an AI adds what those cannot see. Every AI finding has to quote a line that is really in the file, or it is
-thrown away. Suggested fixes are tried on a copy first.
+**Every bug comes with proof.** CodeVerity is an AI code reviewer that quotes the line it talks about, tries its fixes
+before it shows them, and teaches you to stop repeating the same mistakes.
 
-| Document | About |
+**API:** https://codeverity-api.onrender.com/api/health ·
+**Every feature:** [PLAN.md](PLAN.md) · **Architecture:** [docs/architecture.md](docs/architecture.md) ·
+**API reference:** [docs/API.md](docs/API.md) · **Database:** [docs/DATABASE.md](docs/DATABASE.md) ·
+**Test cases:** [docs/TEST-CASES.md](docs/TEST-CASES.md) · **Deployment notes:** [docs/DEPLOY.md](docs/DEPLOY.md)
+
+![CodeVerity start page](docs/media/start-light.webp)
+
+---
+
+## 1. Introduction
+
+AI code reviewers sound sure even when they are wrong, and a list of corrections rarely teaches anybody anything.
+CodeVerity takes both problems seriously. Paste code, upload files or give the link of a pull request: real tools check
+it first, then an AI adds what those cannot see. Every AI finding has to quote a line that is really in the file, or it
+is thrown away. Afterwards the app helps you understand the mistake, not only remove it.
+
+It started from an internship brief: an AI code review assistant with bug, security, performance and style checks,
+scores, reports and a dashboard. It then grew, one tested step at a time ([PLAN.md](PLAN.md)), into 175 features for
+students, teachers and small teams. Nothing in it is simulated: a feature that needs a key says so until it has one.
+
+**Highlights**
+
+- Reviews 18 kinds of files, each finding with its line, the reason and a fix, and a score out of 100.
+- Fixes are applied to a copy and checked again first; one that adds a problem is not shown.
+- Serious findings get a second opinion from a different model when one is free.
+- Bugs can be reproduced in the browser: the test is written, run and seen to fail.
+- Habits, exercises, viva questions and revision cards made from your own code, in English and five Indian languages.
+- Classes with assignments and marking, teams with shared projects, and live rooms for editing together.
+- Pull requests on GitHub, GitLab and Bitbucket, a command line, a VS Code extension and a public API.
+
+---
+
+## 2. Tech stack and why
+
+| Layer | Choice | Why this one |
+|---|---|---|
+| Web app | **Next.js 16 + React 19**, TypeScript | Public pages are rendered on the server and load fast; protected pages are checked before they load. |
+| Styling | **Tailwind CSS v3** + own design tokens | One set of colours and type for the light and dark theme. v3 rather than v4, because v4's native engine is blocked by Windows Smart App Control on the dev machine. |
+| Editor | **Monaco** | The editor behind VS Code. Served by the app, not a CDN. |
+| API | **Node.js 24 + Express 5**, TypeScript | One language on both sides. Node runs the TypeScript directly, with no build step. |
+| Database and sign-in | **Supabase** (Postgres, Auth) | Accounts, GitHub sign-in, two-step login and relational data in one free project. The browser never reads the tables itself. |
+| Checks | **ESLint**, **Ruff**, **Tree-sitter** | Tools that developers trust for JavaScript and Python, and syntax trees for our own rules on the other languages. Ruff and Tree-sitter run as WebAssembly, so nothing has to be installed on the server. |
+| AI | **Google Gemini**, free tier | Several models under one free key; when one is busy, the next is asked. |
+| Running code | **Web Workers + Pyodide** | Tests and exercises run in the visitor's browser without network access. The server only ever reads submitted code. |
+| Live rooms | **Socket.IO + Yjs** | Two people can type in the same line and both edits survive. |
+| Email and notifications | **Brevo** + **Web Push** | 300 free emails a day, and free browser notifications. |
+| Hosting | **Vercel** (web) + **Render** (API) | Free tiers that deploy from `main`. **Docker** files are included too. |
+| Tests | **node:test** + **GitHub Actions** | 205 API tests, both builds and both Docker images on every push. |
+
+---
+
+## 3. Use cases
+
+| Who | What they do with CodeVerity |
 |---|---|
-| [docs/API.md](docs/API.md) | Every route |
-| [docs/DATABASE.md](docs/DATABASE.md) | Tables, links between them, who may read what |
-| [docs/TEST-CASES.md](docs/TEST-CASES.md) | Sample code with its results, and what to try by hand |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Putting it online for free |
-| [PLAN.md](PLAN.md) | All 175 features and when each was seen working |
+| **A student handing in homework** | Checks the code against the assignment text, takes a hint before seeing the answer, and fixes the three things that matter most when time is short. |
+| **Someone learning from mistakes** | Sees which kinds of problem keep coming back, gets exercises made from them, and explains the code in a practice viva. |
+| **A teacher with a class** | Sets assignments with criteria, sees what the class finds hard and who may need help, and gets draft marks to decide on. |
+| **A small team** | Shares projects, writes its own rules in plain words, comments on findings and fixes them together in a live room. |
+| **A developer with a pull request** | Gives its link, reads the review, and sends the findings to GitHub, Slack or Jira. |
+| **Someone preparing for a job** | Practises coding rounds and interview questions about their own project. |
 
-## What it does
+---
 
-- **Reviews** 18 kinds of files with a score, a reason and a fix for each finding, and compares versions
-- **Proves it:** quoted lines, tested fixes, a second model for serious findings, bugs reproduced in the browser
-- **Teaches:** habits, exercises, viva questions, revision cards, explanations in six languages
-- **Teams and classes:** shared reviews, live rooms, assignments, criteria and marks, roles
-- **Connects:** pull requests on GitHub, GitLab and Bitbucket, Slack, Discord, Teams, Jira, Linear, a command line, VS Code
+## 4. Research
 
-## Built with
+The main question was how far an AI reviewer can be trusted, so it was measured.
 
-| Part | Choice |
-|---|---|
-| Web app | Next.js 16, React 19, Tailwind, Monaco |
-| API | Node 24, Express 5, TypeScript without a build step, Socket.IO and Yjs for live rooms |
-| Database and sign-in | Supabase (Postgres) |
-| Checks | ESLint, Ruff and Tree-sitter, the last two as WebAssembly |
-| AI | Gemini, free tier, with an optional backup |
-| Hosting | Vercel, Render, GitHub Actions, Docker |
+- **Accuracy.** 40 small programs with one known mistake each, and the same 40 written correctly. The automatic checks
+  found 11 mistakes with no false alarm. With the AI, CodeVerity found 36, but raised 9 false alarms. That is why AI
+  findings are marked as such and never change the score. The numbers are public on the page `/accuracy`.
+- **Made-up findings.** Models sometimes describe code that is not there. A finding whose quote is not in the file is
+  dropped, and the report says how many were.
+- **Where to run strangers' code.** On a server it needs isolated, paid hosting. In the browser it runs in a sandboxed
+  frame without network, and an endless loop is stopped after five seconds. Java and C++ are read but not run.
+- **Memory.** A free server has 512 MB. The largest submission first needed 3.5 GB, because the engine kept optimising
+  the big language parsers. Turning that off and loading one syntax tree at a time brought it below the limit, with the
+  same findings on 331 real files. Every push checks it again.
+- **Where the server lives.** Gemini refuses requests from some hosting regions, so the API runs in the US.
+- **Fair marking.** The expected viva answers stay on the server until the answer is marked, and an AI mark is only a
+  draft for the teacher.
 
-## Run it locally
+---
 
-Needs Node 23.6 or newer and a free Supabase project.
+## 5. How it works
 
-1. In Supabase, open **SQL Editor** and run [db/001_init.sql](db/001_init.sql), then
-   [db/002_teams.sql](db/002_teams.sql), [db/003_connections.sql](db/003_connections.sql),
-   [db/004_everything.sql](db/004_everything.sql), [db/005_community.sql](db/005_community.sql) and
-   [db/006_studio.sql](db/006_studio.sql).
-2. In Supabase, under **Authentication → URL Configuration**, set the Site URL to
-   `http://localhost:5270` and add the redirect URL `http://localhost:5270/**`.
-3. Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client/.env.local`,
-   then fill in the keys.
-4. Start the API: `cd server`, `npm install`, `npm start` (port 8810).
-5. Start the web app: `cd client`, `npm install`, `npm run dev` (port 5270).
+> The pictures come from the real app with a test account. The people, the class and the code in them are made up.
 
-Optional:
+### Architecture
 
-- **GitHub sign-in**: create an OAuth app on GitHub (Settings → Developer settings → OAuth Apps) with
-  the callback `https://<project>.supabase.co/auth/v1/callback`, then turn on GitHub in Supabase under
-  **Authentication → Sign In / Providers** with its client ID and secret. The button appears by itself.
-- **Emails**: put a free Brevo API key and your confirmed sender into `BREVO_API_KEY` and `MAIL_FROM`
-  in `server/.env`. Each person turns emails on in their settings.
-- **Google sign-in**: the same, with an OAuth client from Google Cloud and the Google provider in Supabase.
-- **Connections** (Slack, Discord, Teams, GitHub, GitLab, Bitbucket, Jira, Linear, web hooks): set `SECRETS_KEY`.
-  Each person or team then connects their own accounts in the settings.
-- **Notifications**: `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`. **Google Classroom**: `GOOGLE_CLIENT_ID` and
-  `GOOGLE_CLIENT_SECRET`. See `server/.env.example`.
-- **Backup AI**: another company's AI answers when every Gemini model is down or its free limit is used up.
-  Groq is free: make a key on console.groq.com (API Keys), then set `BACKUP_AI_URL`, `BACKUP_AI_KEY`,
-  `BACKUP_AI_MODEL` and `BACKUP_AI_NAME` as shown in `server/.env.example`. Code then also goes to that company,
-  and the app says so. Its free plan takes only short questions, so large reviews still wait for Gemini.
-- **Admin**: sign up, then run the last line of `db/003_connections.sql` with your address.
-- **More pull requests**: `GITHUB_TOKEN` raises GitHub's limit from 60 to 5,000 requests an hour.
+```mermaid
+flowchart LR
+  U[Browser] -->|HTTPS| V[Vercel: Next.js app]
+  U -->|sign in| A
+  U <-->|REST + Socket.IO, token| R[Render: Express API]
+  U -->|tests and exercises| W[Sandboxed worker in the browser]
+  R --> T[Background thread: ESLint, Ruff, Tree-sitter]
+  R --> A[(Supabase: Auth, Postgres)]
+  R -->|HTTPS| G[Google Gemini]
+  R -->|HTTPS| B[Brevo: email]
+  R <-->|pull requests| H[GitHub, GitLab, Bitbucket]
+```
 
-## With Docker
+A submission is saved with recognised keys and passwords masked, then a background thread checks it. The AI part follows
+in steps, and each of its findings is compared with the file before it is stored. The details are in
+[docs/architecture.md](docs/architecture.md).
 
-With `server/.env` and `client/.env.local` filled in: `docker compose --env-file client/.env.local up --build`, then open
-`http://localhost:5270`.
+### 5.1 The report
 
-## Tools
+The code with its marked lines on one side, the findings on the other. Each finding says what is wrong, why it matters and
+how to fix it. Tested fixes can be applied together, and a new version shows what is really gone.
 
-- [tools/cli](tools/cli): the command line and the pre-commit hook
-- [tools/vscode](tools/vscode): the VS Code extension
-- [tools/jetbrains](tools/jetbrains): source of a JetBrains plugin, not built yet
-- The public API: `/api/v1/reviews`, described on the page `/developers`
+![A report](docs/media/report-light.webp)
 
-## Tests
+### 5.2 Only two minutes?
 
-`cd server`, then `npm test`. The tests use no keys: sign-in is checked with a throwaway key pair,
-and the database script runs on an in-process Postgres.
+The three findings with the most harm for the least work, next to each other.
 
-With the API running, `node scripts/live-auth.ts` (accounts) and `node scripts/live-reviews.ts`
-(submitting code) and `node scripts/live-teams.ts` (teams, classes, live rooms) and
-`node scripts/live-connections.ts` (pull requests, admin pages) and `node scripts/live-second.ts` (roles, keys,
-revision, two-step login and the rest of `db/004_everything.sql`; `--ai` adds the AI) and `node scripts/live-third.ts` (`db/005_community.sql`) and `node scripts/live-fourth.ts` (`db/006_studio.sql`; `--ai` adds the AI) check the real Supabase
-project, using throwaway accounts that they delete again.
-`node --env-file=.env scripts/local.ts` starts the API with an empty database in memory, for trying things out (`--ai` turns the AI on, `--admin` makes everybody an admin).
-`node --env-file=.env scripts/measure-accuracy.ts --ai` measures how often CodeVerity is right (shown on `/accuracy`).
-`node scripts/live-ai.ts` asks the real Gemini about code with planted mistakes; it uses free daily requests.
+![Two minutes](docs/media/two-minutes-light.webp)
 
-## API
+### 5.3 Learning
 
-Every error has the shape `{ "error": { "code", "message", "details"? } }`.
+Hints before answers, a practice viva about your own code, bug hunts, revision cards and explanations at your level.
 
-All routes are in [docs/API.md](docs/API.md).
+![Viva](docs/media/viva-light.webp)
 
-A submission can hold 60 files, 200 KB each and 2 MB together. The language comes from the file
-extension. Recognised keys and passwords are replaced with `MASKED_SECRET` before anything is stored;
-the response lists where, never the values.
+### 5.4 Dashboard
 
-## How code is checked
+What to fix first across all projects, the newest score, and how things are going over time.
 
-Submitted code is read, never run. A background thread (`server/src/analysis`) checks one review at a
-time; reviews left over from a restart are picked up again.
+![Dashboard](docs/media/dashboard-light.webp)
 
-| Language | Checked with |
-|---|---|
-| JavaScript, TypeScript | ESLint |
-| Python | Ruff, as WebAssembly |
-| Java, C++, Go, Rust, C#, PHP, Kotlin, Swift | CodeVerity's own rules on the Tree-sitter syntax tree (no types, so fewer checks) |
-| SQL, HTML, CSS, Dockerfiles, settings files | CodeVerity's own rules |
-| All | Tree-sitter for metrics, copied code and the code map |
+### 5.5 Teams and classes
 
-The score starts at 100. The first problem of a kind costs 25 (critical), 12 (high), 4 (medium), 1 (low)
-or 0 (tip) points; two to four of them cost 1.5 times that, five or more double. All medium problems
-together cost at most 35 and all low ones at most 15. Code that does not parse loses 50.
+Assignments, marking, criteria, roles, live rooms and a comparison of work that looks alike. It shows both pieces side by
+side and leaves the judgement to the teacher.
 
-The code map matches calls by name. A dashed line means only the name matched, and calls that could
-mean several functions are counted but not drawn.
+![A class](docs/media/class-dark.webp)
 
-## Fix first, and reviewing again
+### 5.6 Tools
 
-- **Fix first** ranks findings by harm divided by work (`server/src/priority.ts`). A tested fix or a tidy-up counts
-  as a quick fix, copied or complex code as a bigger job. A finding the second model doubts drops down.
-- **Changes** compares a review with the version it came from (`server/src/compare.ts`). An AI finding only counts
-  as fixed if its code changed or its tested fix is in the file. If neither can be shown, it is listed as unclear.
-- **Sharing** is off until you create a link. The link never shows your name or email, and shows code only if you
-  allow it. A new link after turning one off has a new address. The badge shows that one review's score.
-- **PDF** uses the browser's print window, so Hindi and Bengali use the same fonts as the page.
+Help that needs no review: error messages, regular expressions, merge conflicts, tricky inputs, coding rounds and more.
 
-## How the AI review works
+![Tools](docs/media/tools-light.webp)
 
-Needs `GEMINI_API_KEY` (free tier) in `server/.env`; without it only the automatic checks run. The code is
-in `server/src/ai`.
+### 5.7 Phone and themes
 
-- **Evidence:** every finding must quote code. If the quote is not in the file, the finding is dropped and counted.
-- **Tested fixes:** a fix is applied to a copy and analysed again. If it adds a problem, it is not shown.
-- **Second opinion:** critical and high findings are checked by a different model.
-- **Refactoring:** changes are applied and analysed one at a time; those that add a problem are left out.
-- **Not in the score:** an AI can be wrong and can answer differently each time.
+Every page works on a phone, in the light and the dark theme.
 
-## Learning tools
+<p>
+  <img src="docs/media/phone-dashboard-light.webp" alt="The dashboard on a phone, light" width="300" />
+  <img src="docs/media/phone-class-dark.webp" alt="A class on a phone, dark" width="300" />
+</p>
 
-All of them except hints and habits need the AI part of a review. Results are stored in `reviews.metrics.ai.learn`.
+---
 
-- **Hint first** hides what a finding says until you have had a hint and tried it yourself.
-- **Habits** are kinds of problem found in two or more reviews of new code (`server/src/habits.ts`). Trends need four reviews.
-- **Exercises** repeat a mistake in new code. The browser first makes sure that the solution passes and the start fails.
-  Java and C++ cannot run in a browser, so there you point out the faulty line.
-- **Viva** keeps the expected points on the server until your answers are marked.
-- **Assignment** only lists requirements that are quoted from your text, and "Done" needs code to point at.
-- **Tests and Reproduce it** run in the browser; the tests can be copied for node:test, pytest, JUnit and GoogleTest.
+## 6. Running it yourself
 
-**How code runs in the browser** (`client/lib/run.ts`, `client/public/run`): in a sandboxed frame without an origin, so
-without your session, storage or any network, and in a worker that is stopped after 5 seconds per test. Python is
-Pyodide, about 13 MB on first use, copied from npm by `client/scripts/copy-pyodide.mjs`. Installed packages are not available.
+Requires Node.js 23.6 or newer and a free Supabase project.
 
-## Working together
+1. In the Supabase SQL Editor, run `db/001_init.sql` to `db/006_studio.sql` once, in order.
+2. In Supabase, under **Authentication → URL Configuration**, set the Site URL to `http://localhost:5270` and add the
+   redirect URL `http://localhost:5270/**`.
+3. Start the API and the web app:
 
-- **Teams** share projects: members read each other's reviews, comment and add versions. Only the author can delete, publish
-  or spend AI requests on a review. **Classes** are private: a submission is seen by its student and the teacher.
-- **Live rooms** (`server/src/live.ts`, `client/lib/live.ts`) keep one Yjs document per room over Socket.IO. The server checks
-  membership, stores the files a moment after each change with recognised secrets masked, and needs to run as one process.
-- **Rules** are sent with the AI review. Like every AI finding, a broken rule must quote the code.
-- **Dismissed findings** stay dismissed in later versions until the quoted code changes, or for that kind of problem in the
-  whole project. The score does not change, and reports say how many were dismissed.
-- **Leaderboard** (`server/src/improvement.ts`): opt-in, last 30 days, automatic checks only, points for problems fixed since
-  the version before, minus new ones. It can be tricked, so it is not for marks.
+```bash
+# API on http://localhost:8810
+cd server
+cp .env.example .env            # fill in the Supabase values
+npm install
+npm start
 
-## AI limits
+# Web app on http://localhost:5270, in a second terminal
+cd client
+cp .env.example .env.local      # fill in the Supabase values
+npm install
+npm run dev
+```
 
-Free limits are per model, so `AI_MODELS` is a list: when one is busy or used up, the next is asked. Each
-person gets `AI_REQUESTS_PER_DAY` requests (30; student plan twice, pro plan five times as many), counted in the database. One request reads at most 240,000
-characters of code; files that do not fit are named in the report. AI results are stored in
-`review_findings` (`source = 'ai'`) and `reviews.metrics.ai`.
+Only the Supabase values are needed to start. AI, email, notifications and connections each switch on when their free key is
+added; [docs/architecture.md](docs/architecture.md#optional-parts) explains each one.
+
+With Docker: `docker compose --env-file client/.env.local up --build`.
+
+Tests: `npm test` in `server/` (205 tests, no keys and no real database needed; run `npm install` in `client/` first,
+because the Python exercises use its Pyodide).
+
+```
+codeverity/
+├── client/               Next.js app
+├── server/               Express + Socket.IO API, the checks, the AI part, and the tests
+├── db/                   SQL to run in Supabase, in order
+├── tools/                command line, VS Code extension, source of a JetBrains plugin
+├── docs/architecture.md  how code is checked, how the AI review works, optional parts
+├── docs/API.md           every route
+├── docs/DATABASE.md      tables and who may read what
+├── docs/TEST-CASES.md    sample code with its results, and what to try by hand
+├── docs/DEPLOY.md        how the live site is set up (Vercel, Render, Supabase)
+├── docs/VIDEO.md         script of the demo video
+├── PLAN.md               the step-by-step build plan
+├── docker-compose.yml    both parts in Docker
+└── render.yaml           Render blueprint for the API
+```
+
+---
+
+## 7. Conclusion
+
+CodeVerity shows that an AI reviewer becomes more useful when it has to prove what it says: quoted lines, tested fixes,
+reproduced bugs, and openly published numbers about how often it is right. Running code in the browser and checking it with
+WebAssembly is what lets the whole product work on free services.
+
+**Known limits.** The free API server sleeps after 15 idle minutes, so the first visit after that can take about a minute.
+Very large submissions come close to its memory limit and can take minutes. The AI's free limits are shared by everybody
+who uses the site. Java, C++ and the newer languages get fewer automatic checks than JavaScript and Python. The JetBrains
+plugin is source code only and has not been built yet. The sample sentences in Indian languages still need a check by
+native speakers.
+
+**What's next.** Building the JetBrains plugin, more automatic rules for Java and C++, and a larger accuracy test.

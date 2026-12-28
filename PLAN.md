@@ -336,8 +336,8 @@ are decided in `client/app/globals.css` and `client/tailwind.config.ts`. Illustr
 - [ ] The two optional films, see `MEDIA.md`
 
 ### Step 9: delivery (after the fourth round)
-- [ ] GitHub Actions CI/CD (advanced): written, ticked after the first green run
-- [ ] Docker (advanced): written, ticked after the images were built and answered on GitHub (no Docker on this PC)
+- [x] GitHub Actions CI/CD (advanced): all checks passed on GitHub, 2026-12-28
+- [x] Docker (advanced): both images built and answered on GitHub, 2026-12-28
 - [x] Full test pass, sample test cases: 205 tests in a clean copy, [docs/TEST-CASES.md](docs/TEST-CASES.md)
 - [x] Memory: the largest submission needed 3.5 GB, which would have stopped the free server (512 MB). Now 456 MB
 - [ ] Deployed web app and API
