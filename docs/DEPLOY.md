@@ -45,6 +45,9 @@ Keep `SECRETS_KEY` and the two `VAPID` keys as they are: they protect data that 
 
 ## 5. Look at it
 
+`cd server`, then `node scripts/live-site.ts`, checks the pages, the sign-in and one review on the live site with a
+throwaway account that it deletes again. `--ai` adds the AI.
+
 Go through the table "By hand" in [TEST-CASES.md](TEST-CASES.md) on the live address.
 
 ## Limits of the free plans
@@ -53,7 +56,7 @@ Go through the table "By hand" in [TEST-CASES.md](TEST-CASES.md) on the live add
   until it is awake.
 - **Render's free server has 512 MB of memory and a small share of a processor.** The largest submission (2 MB) needs about
   450 MB on Linux, but only with the options in `npm start` and `MALLOC_ARENA_MAX=1`, so do not start the API without them. It takes 15 seconds on a normal
-  computer and can take minutes there. Ordinary submissions are much quicker.
+  computer and took just under three minutes there. Ordinary submissions are much quicker.
 - **Render gives 750 hours a month** for all free services of an account together.
 - **Live rooms need one API process**, so do not run two.
 - **Supabase pauses** a free project after about a week without use.

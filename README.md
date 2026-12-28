@@ -3,7 +3,7 @@
 **Every bug comes with proof.** CodeVerity is an AI code reviewer that quotes the line it talks about, tries its fixes
 before it shows them, and teaches you to stop repeating the same mistakes.
 
-**API:** https://codeverity-api.onrender.com/api/health ·
+**Live:** https://codeverity.vercel.app · **API:** https://codeverity-api.onrender.com/api/health ·
 **Every feature:** [PLAN.md](PLAN.md) · **Architecture:** [docs/architecture.md](docs/architecture.md) ·
 **API reference:** [docs/API.md](docs/API.md) · **Database:** [docs/DATABASE.md](docs/DATABASE.md) ·
 **Test cases:** [docs/TEST-CASES.md](docs/TEST-CASES.md) · **Deployment notes:** [docs/DEPLOY.md](docs/DEPLOY.md)
