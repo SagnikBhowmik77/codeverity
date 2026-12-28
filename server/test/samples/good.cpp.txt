@@ -1,0 +1,58 @@
+#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <vector>
+
+#define MAX_ITEMS 10
+#ifdef _WIN32
+#define EXPORT __declspec(dllexport)
+#else
+#define EXPORT
+#endif
+
+namespace shop {
+
+template <typename T>
+class Box {
+public:
+    explicit Box(T value) : value_(std::move(value)) {}
+    virtual ~Box() = default;
+    const T& get() const { return value_; }
+    bool operator<(const Box& other) const { return value_ < other.value_; }
+
+private:
+    T value_;
+};
+
+int& counter() {
+    static int count = 0;
+    return count;
+}
+
+int total(const std::vector<int>& items) {
+    int sum = 0;
+    for (int item : items) sum += item;
+    return sum;
+}
+
+struct Node { int value; Node* next; };
+Node* push(Node* head, int value) {
+    Node* node = new Node{value, head};
+    return node;
+}
+
+}  // namespace shop
+
+int main() {
+    std::mutex m;
+    std::lock_guard<std::mutex> lock(m);
+    int n;
+    std::cin >> n;
+    std::vector<int> v{3, 1, 2};
+    std::sort(v.begin(), v.end(), [](int a, int b) { return a < b; });
+    auto box = std::make_unique<shop::Box<std::string>>("x");
+    std::cout << box->get() << shop::total(v) + n << MAX_ITEMS << shop::counter() << std::endl;
+    return 0;
+}

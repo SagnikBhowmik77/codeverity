@@ -1,0 +1,9 @@
+{
+  "name": "codeverity-cli",
+  "version": "1.0.0",
+  "description": "Check code with CodeVerity from the terminal and before each commit",
+  "type": "module",
+  "bin": { "codeverity": "codeverity.mjs" },
+  "engines": { "node": ">=20" },
+  "private": true
+}

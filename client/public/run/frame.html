@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CodeVerity sandbox</title>
+<script>
+// Runs submitted and AI-written code. lib/run.ts loads this page in a sandboxed frame, so it has no
+// origin of its own: no cookies, no storage, no way into the page around it. The rules in
+// next.config.ts take away the network too, so the page sends everything it needs. The code runs
+// in a worker, which can be stopped when it hangs.
+const CASE_MS = 5000;
+const START_MS = 60000;
+
+addEventListener('message', async ({ data, source }) => {
+  if (source !== parent || !data?.cases) return;
+  const { script, runtime, files, main, cases, time, trace, patient } = data;
+  const tell = (m) => parent.postMessage(m, '*');
+  const results = [];
+  let note = '', output = '', hung = 0, lines = null;
+  const over = []; // groups of cases that have failed already
+  // Planted mistakes often never end, so many may hang, but each gets less time.
+  const [most, wait] = patient ? [12, 1500] : [2, CASE_MS];
+  try {
+    const url = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
+    while (results.length < cases.length && hung < most) {
+      const end = await new Promise((resolve) => {
+        const worker = new Worker(url);
+        let timer = setTimeout(() => finish('start'), START_MS);
+        const again = () => { clearTimeout(timer); timer = setTimeout(() => finish('hung'), wait); };
+        function finish(how) { clearTimeout(timer); worker.terminate(); resolve(how); }
+        worker.onerror = (e) => { note ||= String(e.message || 'The code could not be started').slice(0, 500); finish('broken'); };
+        worker.onmessage = ({ data: m }) => {
+          if (m.type === 'ready') again();
+          if (m.type === 'lines') lines = m.lines;
+          if (m.type === 'result') { results.push({ ...m.result, ms: m.ms, steps: m.steps, cut: m.cut, calls: m.calls, ran: m.ran, output: m.output, note: m.note }); note ||= m.note; output ||= m.output; hung = 0; again(); }
+          if (m.type === 'end') finish('end');
+        };
+        worker.postMessage({ runtime, files, main, time, trace, over, cases: cases.slice(results.length) });
+      });
+      if (end === 'hung') { hung += 1; if (cases[results.length].group !== undefined) over.push(cases[results.length].group); results.push({ status: 'slow', got: '', expected: '', message: `Still running after ${wait / 1000} seconds, so it was stopped.` }); }
+      else if (end !== 'end') { note ||= 'The runner could not be started.'; break; }
+    }
+    while (results.length < cases.length) results.push({ status: 'error', got: '', expected: '', message: hung ? 'Not run, because the tests before it never ended.' : 'Not run.' });
+    tell({ type: 'done', results, note, output, lines });
+  } catch (err) {
+    tell({ type: 'failed', message: String(err?.message ?? err) });
+  }
+});
+parent.postMessage({ type: 'loaded' }, '*');
+</script>

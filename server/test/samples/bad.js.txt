@@ -1,0 +1,16 @@
+const cp = require('child_process');
+const unused = 5;
+var total = 0;
+function find(db, id) {
+  return db.query("SELECT * FROM users WHERE id = " + id);
+}
+function show(el, text) {
+  el.innerHTML = text;
+  if (total = 1) { eval(text); }
+  // eslint-disable-next-line no-undef
+  missing(text);
+  return total;
+  total += 1;
+}
+cp.exec('ls ' + total);
+find(null, 1); show(null, '');

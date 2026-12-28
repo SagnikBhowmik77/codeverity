@@ -1,0 +1,40 @@
+{
+  "measuredAt": "2026-12-23T09:35:18.622Z",
+  "programs": 40,
+  "all": {
+    "found": 36,
+    "falseAlarms": 9
+  },
+  "automatic": {
+    "found": 11,
+    "falseAlarms": 0
+  },
+  "ai": {
+    "found": 26,
+    "falseAlarms": 9
+  },
+  "model": "gemini-3.6-flash",
+  "topics": [
+    {
+      "topic": "security",
+      "programs": 7,
+      "found": 7
+    },
+    {
+      "topic": "runtime",
+      "programs": 6,
+      "found": 6
+    },
+    {
+      "topic": "bug",
+      "programs": 27,
+      "found": 23
+    }
+  ],
+  "missed": [
+    "py_palindrome.py",
+    "py_fee.py",
+    "py_count.py",
+    "py_merge.py"
+  ]
+}

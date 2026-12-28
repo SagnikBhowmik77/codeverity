@@ -1,0 +1,21 @@
+import os, sys
+import subprocess
+from utils import *
+
+def add(item, basket=[]):
+    basket.append(item)
+    unused = 1
+    return basket
+
+class account:
+    def deposit(amount):
+        return amount
+
+def run(cmd, cursor, name):
+    try:
+        subprocess.run(cmd, shell=True)
+        cursor.execute("SELECT * FROM users WHERE name = '" + name + "'")
+        eval(cmd)
+    except:
+        pass
+    return json.loads(cmd)  # noqa

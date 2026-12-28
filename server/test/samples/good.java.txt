@@ -1,0 +1,47 @@
+package shop;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+/** Orders. */
+public class Shop<T extends Comparable<T>> {
+    public record Order(String id, int total) {
+        public Order {
+            if (total < 0) throw new IllegalArgumentException("total");
+        }
+    }
+    sealed interface Event permits Paid {}
+    record Paid(Order order) implements Event {}
+
+    private final List<Order> orders = new ArrayList<>();
+
+    @Override
+    public String toString() { return "Shop" + orders.size(); }
+
+    public List<Order> find(Predicate<Order> test) {
+        List<Order> found = new ArrayList<>();
+        for (Order o : orders) {
+            if (test.test(o)) found.add(o);
+        }
+        return found;
+    }
+
+    static String label(Object event) {
+        return switch (event) {
+            case Paid(Order o) when o.total() > 5 -> "big";
+            case Paid p -> "paid " + p.order();
+            default -> """
+                none
+                """;
+        };
+    }
+
+    public static void main(String[] args) {
+        Shop<String> shop = new Shop<>();
+        String line;
+        int i = 0;
+        while ((line = System.console().readLine()) != null) { i++; if ("x".equals(line)) break; }
+        System.out.println(shop.find(o -> o.total() > 1).size() + label(null) + i);
+    }
+}

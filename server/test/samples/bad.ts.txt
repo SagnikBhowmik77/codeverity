@@ -1,0 +1,11 @@
+import { join } from 'node:path';
+type Row = { id: number };
+export function find(rows: Row[], id: number): Row | undefined {
+  let unused = 1;
+  const again: string = undefinedName;
+  if (id == again.length) { }
+  return rows.filter((r) => { r.id === id; })[0];
+}
+export function hash(text: string): string {
+  return createHash('md5').update(text).digest('hex');
+}

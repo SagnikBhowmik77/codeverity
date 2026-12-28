@@ -1,0 +1,17 @@
+<idea-plugin>
+  <id>codeverity</id>
+  <name>CodeVerity</name>
+  <vendor>CodeVerity</vendor>
+  <description>Code review that shows its proof: checks the open file and underlines what it finds.</description>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <notificationGroup id="CodeVerity" displayType="BALLOON"/>
+  </extensions>
+  <actions>
+    <group id="codeverity.menu" text="CodeVerity" popup="true">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <action id="codeverity.check" class="codeverity.CheckFile" text="Check This File"/>
+      <action id="codeverity.signIn" class="codeverity.SignIn" text="Sign In with a Key"/>
+    </group>
+  </actions>
+</idea-plugin>

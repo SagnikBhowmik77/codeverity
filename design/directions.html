@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CodeVerity design directions</title>
+<meta name="claude:search" content="Three visual directions for redesigning CodeVerity, a code review app: Evidence, Margin and Route. Each has a sample landing hero, a clickable report with linked code and findings, colours, fonts and motion, in light and dark. A page-by-page design audit follows. A style comparison or moodboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600..800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;600;700&family=Fira+Code:wght@400;500&family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wght@400;500&family=Zilla+Slab:ital,wght@0,600;0,700;1,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131316);--ink:light-dark(#17171a,#f1f0ec);--rule:light-dark(#dcdce0,#34343a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,:before,:after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--act,#1f4fd8);outline-offset:3px}
+html{scroll-padding-top:12px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.top{padding-block:clamp(32px,5vw,64px) clamp(24px,3vw,40px)}
+.top h1{font:700 clamp(36px,6vw,56px)/1 "Barlow Condensed",sans-serif}
+.top p{max-width:62ch;margin-top:14px;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{color:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none}
+
+/* shared frame of a direction; every colour below comes from its own tokens */
+.dir{background:var(--page);color:var(--txt);font-family:var(--body)}
+.dir h2,.dir h3{font-family:var(--head)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.mode{display:flex;border:1.5px solid currentColor;border-radius:var(--r);overflow:hidden}
+.mode button{min-height:44px;padding:0 18px;background:none;border:0;font-weight:600}
+.mode [aria-pressed=true]{background:var(--fieldink);color:var(--field)}
+.field{background:var(--field);color:var(--fieldink)}
+.idea{max-width:60ch;font-size:17px;padding-bottom:28px}
+.hero{display:grid;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(20px,3vw,40px) clamp(36px,5vw,72px)}
+.hero h3{font-size:clamp(40px,6.4vw,80px);line-height:.98;text-wrap:balance}
+.hero p{max-width:44ch;margin-top:18px;font-size:18px}
+.go{display:inline-flex;align-items:center;min-height:50px;margin-top:24px;padding:0 24px;border-radius:var(--r);background:var(--btn);color:var(--btnink);font-weight:700}
+pre{margin:0;font:400 14px/1 var(--code);overflow-x:auto}
+.ln{display:flex;align-items:center;width:100%;min-width:max-content;min-height:32px;padding:0 14px 0 0;white-space:pre}
+.ln i{font-style:normal;width:44px;text-align:right;padding-right:14px;color:var(--dim);flex:none}
+.k{color:var(--kw)}.n{color:var(--num)}
+.work{padding-block:clamp(28px,4vw,56px)}
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.head h3{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.f{display:block;width:100%;text-align:left;background:none;border:0;padding:0}
+.f b{display:block;font-size:17px;line-height:1.35}.f span{display:block;margin-top:4px;color:var(--dim);font-size:15px}
+.f .sev{display:inline;color:var(--bad);font-weight:600}
+.facts{border-top:1.5px solid var(--line);padding-block:26px 40px;display:grid;gap:26px 48px}
+.facts h4{margin:0 0 8px;font:700 16px/1.3 var(--body)}
+.sw{display:flex;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.sw i{flex:1}.sw i:first-child{flex:2.4}
+.spec{font:700 34px/1.1 var(--head)}.spec+p{margin-top:4px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.facts{grid-template-columns:1.2fr 1fr 1.1fr 1.1fr}}
+
+/* A: evidence */
+.a{--head:"Barlow Condensed",sans-serif;--body:"Atkinson Hyperlegible Next",sans-serif;--code:"JetBrains Mono",monospace;--r:4px;--mk:#ffd02e;
+--page:#fff;--txt:#17171a;--dim:#5e5e66;--line:#d6d6da;--panel:#f4f4f2;--field:#ffd02e;--fieldink:#17171a;--btn:#17171a;--btnink:#fff;--act:#1f4fd8;--bad:#b8280f;--ok:#14733f;--kw:#1f4fd8;--num:#a33a00}
+.a[data-m=dark]{--page:#19191c;--txt:#f3f2ee;--dim:#abaab2;--line:#3d3d44;--panel:#232327;--field:#101012;--fieldink:#f3f2ee;--btn:#ffd02e;--btnink:#17171a;--act:#8fb0ff;--bad:#ff9079;--ok:#74d6a0;--kw:#8fb0ff;--num:#ffb27a}
+.a .hero h3{font-size:clamp(50px,8.2vw,108px);line-height:.9;margin-bottom:28px}
+.tent{display:grid;place-items:center;flex:none;width:30px;height:32px;padding-top:5px;background:var(--mk);color:#17171a;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);font:700 21px/1 "Barlow Condensed",sans-serif}
+.a .f .tent{display:grid;grid-row:1/3;margin:0;color:#17171a;font-size:21px}
+.scene{width:100%;height:auto;display:block}
+.a .two{position:relative;display:grid;gap:20px}
+.a .codebox{background:var(--panel);border-radius:6px;padding-block:14px;align-self:start}
+.a .ln .tent{width:24px;height:25px;font-size:17px;padding-top:4px;margin-left:16px;position:sticky;right:6px}
+.a .ln.on{background:var(--mk);color:#17171a}.a .ln.on *{color:#17171a}.a .ln.on .tent{background:#17171a;color:#ffd02e}
+.a li{border-top:1.5px solid var(--line)}.a li:last-child{border-bottom:1.5px solid var(--line)}
+.a .f{display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:16px 4px}
+.a .f .proof{grid-column:2;display:none}.a .f[aria-pressed=true] .proof{display:block;color:var(--txt)}
+.a .proof code{font:14px var(--code);background:var(--mk);color:#17171a;padding:2px 6px}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.thread path{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:1;animation:draw .5s ease-out}
+.ruler{width:min(100%,430px)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}}
+.scene .d{animation:drop .5s cubic-bezier(.2,.9,.3,1.2) backwards}.scene .d2{animation-delay:.2s}.scene .d3{animation-delay:.4s}
+@media(min-width:860px){.a .two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:76px}.thread{display:block}}
+
+/* B: margin */
+.b{--head:"Zilla Slab",serif;--body:"Figtree",sans-serif;--code:"Fira Code",monospace;--r:22px;
+--page:#fff;--txt:#1c2a4a;--dim:#56617d;--line:#c9d6ee;--grid:#dfe8f7;--field:#24479b;--fieldink:#fff;--btn:#fff;--btnink:#24479b;--act:#24479b;--bad:#c9252d;--ok:#1f7a4d;--kw:#24479b;--num:#8a4b00;--hi:#ffe9ea}
+.b[data-m=dark]{--page:#1d302c;--txt:#f0f4ee;--dim:#b3c4bb;--line:#47605a;--grid:#263c37;--field:#152521;--fieldink:#f0f4ee;--btn:#f0f4ee;--btnink:#1d302c;--act:#f6d98a;--bad:#ff9d97;--ok:#a5e0b7;--kw:#a9d2f5;--num:#f6d98a;--hi:#3b3a35}
+.b .sheet{background-color:var(--page);color:var(--txt);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;border-radius:6px}
+.b .hero .sheet{padding:28px 18px 24px;transform:rotate(-1.4deg);box-shadow:0 14px 0 -6px #0003}
+.b .row{display:grid;border-bottom:1px solid var(--line)}
+.b .row .ln{min-height:42px}.b .row pre{align-self:center}
+.b .mg{padding:2px 14px 14px 58px}
+.b .f b{font:italic 600 21px/1.25 var(--head);color:var(--bad)}
+.b .on pre{background:var(--hi)}
+.pen{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:draw .9s ease-out .2s backwards}
+.b .mark{position:relative;font:700 42px/1 var(--head);color:var(--bad);padding:20px 30px}.b .mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(min-width:860px){.b .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.b .cell{border-left:2px solid var(--bad)}.b .mg{padding:9px 6px 11px 22px}}
+
+/* C: route */
+.c{--head:"Archivo",sans-serif;--body:"Instrument Sans",sans-serif;--code:"Martian Mono",monospace;--r:999px;
+--page:#fff;--txt:#06333c;--dim:#4a6a71;--line:#c5dce1;--panel:#e8f4f6;--field:#06404b;--fieldink:#fff;--btn:#ff6847;--btnink:#230a03;--act:#06606f;--bad:#b8321a;--ok:#0d7355;--kw:#06606f;--num:#a2400f;--rt:#ff6847;--rt2:#5cc8d7}
+.c[data-m=dark]{--page:#08252b;--txt:#e9f5f6;--dim:#9dbbc1;--line:#28505a;--panel:#0e333b;--field:#041a1f;--fieldink:#e9f5f6;--act:#7fdbe7;--bad:#ff9b85;--ok:#7ddcb9;--kw:#7fdbe7;--num:#ffbf8a}
+.c h2,.c h3,.c .spec{font-stretch:125%;letter-spacing:-.02em;font-weight:750}
+.c .hero h3{font-size:clamp(34px,5vw,62px);line-height:1.04}
+.c pre{font-size:12.5px}
+.c .stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-bottom:26px}
+.c .stops:before{content:"";position:absolute;left:12.5%;right:12.5%;top:15px;height:8px;background:var(--rt2)}
+.c .stops:after{content:"";position:absolute;left:12.5%;width:50%;top:15px;height:8px;background:var(--rt);transform-origin:left;animation:grow 1s ease-out}
+@keyframes grow{from{transform:scaleX(0)}}
+.c .stops li{text-align:center;font-weight:600;font-size:15px}.c .stops li:before{content:"";display:block;position:relative;z-index:1;width:38px;height:38px;margin:0 auto 8px;border-radius:50%;background:var(--page);border:8px solid var(--rt)}
+.c .stops li:last-child:before{border-color:var(--rt2)}
+.c .net{display:grid;gap:22px}
+.c .codebox{background:var(--panel);border-radius:18px;padding-block:18px;align-self:start}
+.c .ln.on{background:var(--field);color:var(--fieldink)}.c .ln.on *{color:inherit}
+.c .fs{position:relative;padding-left:44px;display:grid;gap:24px;align-content:start}.c .fs:before{content:"";position:absolute;left:14px;top:12px;bottom:12px;width:8px;background:var(--rt)}
+.c .fs li{position:relative}.c .fs li:before{content:"";position:absolute;left:-40px;top:0;width:28px;height:28px;border-radius:50%;background:var(--page);border:7px solid var(--rt)}
+.c .fs li:has([aria-pressed=true]):before{background:var(--rt)}
+.c .big{font:750 54px/1 var(--head);font-stretch:125%}
+.go2{stroke-dasharray:1;animation:draw 1.8s ease-in-out backwards}
+@media(min-width:860px){.c .net{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px}}
+
+.pick{padding-block:clamp(32px,5vw,64px)}
+.pick h2,.audit h2{font:700 clamp(32px,4.4vw,46px)/1.05 "Barlow Condensed",sans-serif}
+.pick p{max-width:66ch;margin-top:12px;font-size:17px}
+.audit{padding-bottom:72px}.audit>p{max-width:66ch;margin:10px 0 24px}
+.audit dl div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 32px;padding-block:14px;border-top:1px solid var(--rule)}.audit dt{font-weight:700}
+@media(min-width:760px){.audit dl div{grid-template-columns:240px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="in top">
+<h1>Three directions for CodeVerity</h1>
+<p>Each one shows the landing page and the report page. Tap a finding to see how it links to the code, and switch between light and dark: both are designed on their own. The code, findings and scores here are samples.</p>
+<nav class="jump" aria-label="On this page"><a href="#evidence">A. Evidence</a><a href="#margin">B. Margin</a><a href="#route">C. Route</a><a href="#pick">My pick</a><a href="#audit">Problems found</a></nav>
+</header>
+
+<section class="dir a" id="evidence" data-m="light">
+<div class="field"><div class="in">
+<div class="bar"><h2>A. Evidence</h2><div class="mode" role="group" aria-label="Theme of direction A"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button></div></div>
+<p class="idea">A review treated like a careful investigation. Every problem gets a numbered marker placed on the exact line, and a thread leads from the claim to its proof.</p>
+<div class="hero"><div><h3>Every bug comes with proof.</h3><p>CodeVerity marks the line, quotes it, and shows you how to fix it yourself next time.</p><span class="go">Check my code</span></div>
+<svg class="scene" viewBox="0 0 560 430" role="img" aria-label="A sheet of code with three numbered evidence markers standing on it and a measuring scale beside it">
+<path d="M40 92 470 40 540 330 96 396Z" fill="#17171a" opacity=".22" transform="translate(12 16)"/><path d="M40 92 470 40 540 330 96 396Z" fill="#fff"/>
+<g stroke="#17171a" stroke-width="9" stroke-linecap="round" opacity=".85"><path d="m92 128 120-15m24-3 60-7M104 164l34-4m24-3 172-21M114 200l34-4m24-3 96-12M132 268l110-14m24-3 80-10M142 304l34-4m24-3 206-26M152 340l70-9m24-3 122-16"/></g>
+<g fill="none" stroke="#ffd02e" stroke-width="22" opacity=".7"><path d="m98 165 260-32M136 305l280-36"/></g>
+<g class="d"><path d="m372 196 78-4-20 18-70 6Z" fill="#17171a" opacity=".3"/><path d="M386 92h38l24 104h-86Z" fill="#ffd02e"/><path d="M424 92l12 4 28 94-16 6Z" fill="#c79a00"/><text x="405" y="178" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="78" fill="#17171a">1</text></g>
+<g class="d d2"><path d="m232 356 78-4-20 18-70 6Z" fill="#17171a" opacity=".3"/><path d="M246 250h38l24 106h-86Z" fill="#ffd02e"/><path d="M284 250l12 4 28 96-16 6Z" fill="#c79a00"/><text x="265" y="339" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="78" fill="#17171a">2</text></g>
+<g class="d d3"><path d="m434 334 78-4-20 18-70 6Z" fill="#17171a" opacity=".3"/><path d="M448 232h38l24 102h-86Z" fill="#ffd02e"/><path d="M486 232l12 4 28 92-16 6Z" fill="#c79a00"/><text x="467" y="317" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="78" fill="#17171a">3</text></g>
+<g transform="rotate(-7 60 400)"><path d="M24 398h250v18H24z" fill="#fff" stroke="#17171a" stroke-width="2"/><path d="M24 398h25v9H24zm50 0h25v9H74zm50 0h25v9h-25zm50 0h25v9h-25zm50 0h25v9h-25zM49 407h25v9H49zm50 0h25v9H99zm50 0h25v9h-25zm50 0h25v9h-25zm50 0h25v9h-25z" fill="#17171a"/></g>
+</svg></div></div></div>
+<div class="in work"><div class="head"><div><h3>marks.py</h3><p>3 findings, each tied to a line</p></div><svg class="ruler" viewBox="0 0 430 74" role="img" aria-label="Score 64 out of 100, shown on a measuring scale"><g id="rule"></g></svg></div>
+<div class="two" id="ta"><div class="codebox"><pre id="ca" tabindex="0" aria-label="Sample code"></pre></div><ul id="fa"></ul><svg class="thread" aria-hidden="true"></svg></div></div>
+<div class="in"><div class="facts" id="xa"></div></div>
+</section>
+
+<section class="dir b" id="margin" data-m="light">
+<div class="field"><div class="in">
+<div class="bar"><h2>B. Margin</h2><div class="mode" role="group" aria-label="Theme of direction B"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button></div></div>
+<p class="idea">A good teacher going through your work. The code sits on squared exercise paper, and corrections are written in the margin beside the line, in red pen. In the dark it becomes a chalkboard.</p>
+<div class="hero"><div><h3>Get your code back with notes in the margin.</h3><p>Clear corrections on the line they belong to, with the reason, so the same mistake does not come back.</p><span class="go">Hand in some code</span></div>
+<div class="sheet"><svg class="scene" viewBox="0 0 520 300" role="img" aria-label="A handwritten correction circling a mistake in a line of code">
+<g font-family="Fira Code,monospace" font-size="21" fill="var(--txt)" style="white-space:pre"><text x="8" y="46">def passed(marks):</text><text x="58" y="86">result = []</text><text x="58" y="126">for i in range(1, len(marks)):</text><text x="58" y="246">return result</text></g>
+<path class="pen" pathLength="1" d="M298 100c-34-6-108-6-112 16-4 24 88 28 118 18 26-9 20-32-24-38"/><path class="pen" pathLength="1" d="M252 144c2 20 10 34 30 44m-12-4 14 5-3-15"/>
+<g font-family="Zilla Slab,serif" font-style="italic" font-weight="600" font-size="25" fill="var(--bad)"><text x="292" y="188">Counting starts at 0,</text><text x="292" y="215">so mark one is lost.</text></g>
+<path d="m452 252 14 16 34-44" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round"/></svg></div></div></div></div>
+<div class="in work"><div class="head"><div><h3>marks.py</h3><p>3 notes in the margin</p></div><div class="mark" role="img" aria-label="Score 64 out of 100, circled in red">64/100<svg viewBox="0 0 200 80" preserveAspectRatio="none"><path class="pen" pathLength="1" d="M168 14C120-4 24 2 10 36c-10 32 76 44 128 36 60-9 70-46 14-64"/></svg></div></div>
+<div class="sheet" id="cb"></div></div>
+<div class="in"><div class="facts" id="xb"></div></div>
+</section>
+
+<section class="dir c" id="route" data-m="light">
+<div class="field"><div class="in">
+<div class="bar"><h2>C. Route</h2><div class="mode" role="group" aria-label="Theme of direction C"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button></div></div>
+<p class="idea">A transport map for code. One line carries your work through its stops: submit, check, prove, learn. You always see where you are and what comes next.</p>
+<div class="hero"><div><h3>From first draft to code you can trust.</h3><p>See each stop on the way, what was found there, and the next one to head for.</p><span class="go">Start a review</span></div>
+<svg class="scene" viewBox="0 0 560 420" role="img" aria-label="A route map with stops named submit, check, prove, learn and trust">
+<g fill="none" stroke-width="20" stroke-linejoin="round"><path d="M20 330H140L260 210V40" stroke="#5cc8d7"/><path d="M260 210H560" stroke="#ffd98a"/><path class="go2" pathLength="1" d="M0 90H140L380 330H560" stroke="#ff6847"/></g>
+<g fill="var(--field)" stroke="#fff" stroke-width="7"><circle cx="70" cy="90" r="17"/><circle cx="190" cy="140" r="17"/><circle cx="260" cy="210" r="25"/><circle cx="345" cy="295" r="17"/><circle cx="485" cy="330" r="17"/></g>
+<g fill="var(--fieldink)" font-family="Archivo" font-weight="700" font-size="23" style="font-stretch:125%"><text x="24" y="66">Submit</text><text x="66" y="172">Check</text><text x="318" y="190">Prove</text><text x="376" y="292">Learn</text><text x="446" y="382">Trust</text></g></svg></div></div></div>
+<div class="in work"><div class="head"><div><h3>marks.py</h3><p>3 stops need work before this line is clear</p></div><p><span class="big">64</span> out of 100</p></div>
+<ol class="stops"><li>Submitted</li><li>Checked</li><li>Proven</li><li>Learn</li></ol>
+<div class="net"><ul class="fs" id="fc"></ul><div class="codebox"><pre id="cc" tabindex="0" aria-label="Sample code"></pre></div></div></div>
+<div class="in"><div class="facts" id="xc"></div></div>
+</section>
+
+<section class="in pick" id="pick">
+<h2>I recommend A, Evidence</h2>
+<p>It says what CodeVerity is about: each finding must point at real proof. The numbered markers also solve the hardest screen, because the same number appears on the line, on the finding and in the printed report. It is bold on the landing page, yet the work pages stay white and calm, with yellow kept for evidence alone.</p>
+<p>Choose B if students and teachers matter most: it is the warmest, but reads younger to working developers. Choose C if you want the clearest sense of progress: it is strong for classes and teams, but says less about proof.</p>
+</section>
+
+<section class="in audit" id="audit">
+<h2>Problems found on each page</h2>
+<p>From going through the running app and its code, with a closer look at phone and wide sizes on the main pages.</p>
+<dl id="au"></dl>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const code=['[def] average(marks):','    total = sum(marks)','    [return] total / len(marks)','','[def] passed(marks):','    result = {}','    [for] i [in] range(<1>, len(marks)):','        [if] marks(i) > <40>:','            result.append(marks(i))','    [return] result'].map(s=>s.replace(/<(\d+)>/g,'~$1~').replaceAll('>','&gt;').replace(/\[(\w+)\]/g,'<span class=k>$1</span>').replace(/~(\d+)~/g,'<span class=n>$1</span>').replace('{}','[]').replaceAll('marks(i)','marks[i]'));
+const finds=[{l:3,t:'An empty class stops the program',s:'High',w:'With no marks, len(marks) is 0 and Python cannot divide by it.',q:'total / len(marks)'},{l:7,t:'The first student is never checked',s:'High',w:'Counting starts at 0, so starting at 1 skips one mark.',q:'range(1, len(marks))'},{l:8,t:'Exactly 40 does not pass',s:'Medium',w:'The task says 40 or more. This line needs a mark above 40.',q:'marks[i] &gt; 40'}];
+const at=n=>finds.findIndex(f=>f.l===n+1);
+const line=(s,n,mk)=>`<div class=ln data-n=${n+1}><i>${n+1}</i><span>${s||' '}</span>${mk&&at(n)>=0?`<span class=tent>${at(n)+1}</span>`:''}</div>`;
+$('#ca').innerHTML=code.map((s,n)=>line(s,n,1)).join('');$('#cc').innerHTML=code.map((s,n)=>line(s,n)).join('');
+const btn=(f,x)=>`<button class=f aria-pressed=false data-l=${f.l}>${x}</button>`;
+$('#fa').innerHTML=finds.map((f,i)=>`<li>${btn(f,`<span class=tent>${i+1}</span><b>${f.t}</b><span><span class=sev>${f.s}</span>, line ${f.l}</span><span class=proof>${f.w}<br><code>${f.q}</code></span>`)}</li>`).join('');
+$('#fc').innerHTML=finds.map(f=>`<li>${btn(f,`<b>${f.t}</b><span><span class=sev>${f.s}</span>, line ${f.l}. ${f.w}</span>`)}</li>`).join('');
+$('#cb').innerHTML=code.map((s,n)=>{const f=finds[at(n)];return `<div class=row data-n=${n+1}><pre>${line(s,n)}</pre><div class="cell${f?' mg':''}">${f?btn(f,`<b>${f.t}.</b><span>${f.w}</span>`):''}</div></div>`}).join('');
+let ticks='';for(let i=0;i<=20;i++)ticks+=`<path d="M${10+i*20} 40v${i%5?8:16}" stroke="var(--dim)" stroke-width="1.5"/>`;
+$('#rule').innerHTML=`<path d="M10 40h400" stroke="var(--dim)" stroke-width="1.5"/>${ticks}<path d="M10 33h256v7H10z" fill="var(--mk)"/><path d="m266 38-7-10h14z" fill="var(--txt)"/><text x="266" y="24" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="30" fill="var(--txt)">64</text>${[0,25,50,75,100].map(v=>`<text x="${10+v*4}" y="71" text-anchor="middle" font-size="13" fill="var(--dim)">${v}</text>`).join('')}`;
+const thread=()=>{const on=$('#fa [aria-pressed=true]');if(!on)return;const r=$('#ta').getBoundingClientRect(),a=$(`#ca [data-n="${on.dataset.l}"]`).getBoundingClientRect(),c=$('.a .codebox').getBoundingClientRect(),b=on.getBoundingClientRect(),x1=c.right-r.left,y1=a.top+a.height/2-r.top,x2=b.left-r.left-4,y2=b.top+32-r.top,m=(x1+x2)/2;$('.thread').innerHTML=`<path pathLength="1" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="5" fill="var(--bad)"/><circle cx="${x2}" cy="${y2}" r="5" fill="var(--bad)"/>`};
+const show=(sec,l)=>{all('.f',sec).forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));all('[data-n]',sec).forEach(e=>e.classList.toggle('on',e.dataset.n==l));if(sec.classList.contains('a'))thread()};
+all('.dir').forEach(sec=>{all('.f',sec).forEach(b=>b.addEventListener('click',()=>show(sec,b.dataset.l)));all('.mode button',sec).forEach((b,i)=>b.addEventListener('click',()=>{sec.dataset.m=i?'dark':'light';all('.mode button',sec).forEach(x=>x.setAttribute('aria-pressed',x===b))}))});
+const facts=(id,sw,h,fonts,motion,mem)=>$(id).innerHTML=`<div><h4>Colours</h4><div class=sw>${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div><div><h4>Fonts</h4><p class=spec>${h}</p><p>${fonts}</p></div><div><h4>Motion</h4><p>${motion}</p></div><div><h4>What people remember</h4><p>${mem}</p></div>`;
+facts('#xa',['#ffffff','#ffd02e','#17171a','#1f4fd8','#b8280f'],'Barlow Condensed','Atkinson Hyperlegible Next for reading, made so that letters are easy to tell apart. JetBrains Mono for code.','Quick and exact. Markers drop into place, threads draw from line to finding, the score slides along its scale.','Numbered yellow markers standing on the code, with a thread from each claim to its proof.');
+facts('#xb',['#ffffff','#24479b','#c9252d','#dfe8f7','#1d302c'],'Zilla Slab','Figtree for reading, Fira Code for code. Notes in the margin use the italic.','Like a hand at work. Circles, arrows and ticks draw themselves, pages turn gently.','Red-pen corrections that draw themselves in the margin, and a mark circled at the top.');
+facts('#xc',['#ffffff','#06404b','#ff6847','#5cc8d7','#ffd98a'],'Archivo Expanded','Instrument Sans for reading, Martian Mono for code.','Smooth and steady. The line runs ahead as you scroll, and stops fill in as each check ends.','One line that starts on the landing page and carries on through review, learning and class work.');
+const au=[['Everywhere','One green does every job: buttons, links, charts, menus and good scores. Headings and text share one font, and most text is the same small size, so nothing leads the eye. Almost every block is the same outlined box. Loading is a plain line of text.'],
+['Landing','Only words. It says the review shows proof but never shows one. No demo, no picture of the product, a large empty space on the right, and four equal text columns.'],
+['Log in, sign up, reset, code','Half of the screen holds one sentence, the other half a small form. The slogan just repeats the landing page.'],
+['Menu and search','Eight or nine links of equal weight. On a phone they become a row of icons without visible names. The command menu exists, but little teaches its shortcuts.'],
+['Dashboard','Reads like a sheet of numbers. The most useful part, what to fix first, sits below all the numbers and charts. A single review leaves the chart almost empty.'],
+['New review','Eleven choices come before the code box. The main button sits in the middle of a row of settings, easy to miss.'],
+['Report','The most important page and the most crowded: rows of buttons, tabs and notices fill almost half of a laptop screen before the code. Ten tab groups in two rows. Clicking a finding moves the code, but nothing joins the two, and clicking code does nothing. On a phone the findings are far below the first screen.'],
+['Printed and shared report','Clear, but looks like the app without its menu instead of a document worth handing in.'],
+['Learn and exercises','Streak, badges and skills look like settings. No sense of reward. Badges scroll inside a small box.'],
+['Tools','Eleven tabs that wrap over two rows. Much of the page below the form is empty.'],
+['Community','Finding the bug of the week should be fun, yet it looks like a form.'],
+['Snippets','With nothing saved, two lines of text in a very large empty box.'],
+['Teams and class','One small card in a large empty box. In a class, tasks, rules and rooms compete for attention.'],
+['Leaderboard','A small list inside the team page, with no encouragement when it is empty.'],
+['Live room','People are small dots in a row, so it does not feel shared.'],
+['Settings','Tidy, but the lower part is empty and choices have no previews.'],
+['Admin','Five number boxes, then a mostly blank chart. Services that are off do not stand out.'],
+['Public profile','A plain list. Nothing a student would be proud to show.'],
+['Plans, developers, accuracy','Plans has three tall, mostly empty boxes. Developers is one block of code after another. Accuracy is honest and strong, but looks like any other table.'],
+['Invitation, connections','A broken invitation or connection shows one line on an empty page.'],
+['Missing page, errors, offline','The missing page is the plain black default, and there is no designed error page. Offline is plain text on green.']];
+$('#au').innerHTML=au.map(([p,t])=>`<div><dt>${p}</dt><dd>${t}</dd></div>`).join('');
+all('.dir').forEach(s=>show(s,3));
+const seen=new ResizeObserver(thread);seen.observe($('#ta'));document.fonts?.ready.then(thread);
+}
+</script>
+</body>
+</html>

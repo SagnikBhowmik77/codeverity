@@ -1,0 +1,50 @@
+# Render blueprint for the API: one free web service. The web app is on Vercel.
+# "sync: false" means that Render asks for the value in its dashboard. No key is ever in git.
+services:
+  - type: web
+    name: codeverity-api
+    runtime: node
+    plan: free
+    # The nearest region to the Supabase project in Ireland.
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Only after the checks on GitHub have passed.
+    autoDeployTrigger: checksPass
+    envVars:
+      # The server runs its TypeScript files directly, which needs Node 23.6 or newer.
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Three proxies stand in front of the app on Render. With fewer, the rate limits would count
+      # Render's own addresses instead of the visitor's.
+      - key: TRUST_PROXY
+        value: "3"
+      # The address of the web app, without a slash at the end.
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: APP_URL
+        sync: false
+      # Needed.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      # Each of these turns on its part: AI, emails, connections, notifications, more GitHub requests.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: SECRETS_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false

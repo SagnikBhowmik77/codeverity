@@ -1,0 +1,22 @@
+# Both parts on one computer: docker compose --env-file client/.env.local up --build
+# Needs server/.env and client/.env.local (see README.md). The database stays in Supabase.
+services:
+  api:
+    build: server
+    env_file: server/.env
+    environment:
+      PORT: 8810
+      CLIENT_ORIGIN: http://localhost:5270
+    ports: ["8810:8810"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: client
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8810
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    ports: ["5270:5270"]
+    depends_on: [api]
+    restart: unless-stopped

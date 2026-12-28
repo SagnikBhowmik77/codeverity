@@ -1,0 +1,34 @@
+import React, { useState } from 'react';
+import type { Item } from './types';
+
+type Props = { items: Item[]; onPick?: (id: string) => void };
+interface Named { name: string }
+enum Mode { On, Off }
+
+export function overload(a: string): string;
+export function overload(a: number): number;
+export function overload(a: string | number) { return a; }
+
+export class Store<T extends Named> {
+  constructor(private readonly items: T[]) {}
+  get first(): T | undefined { return this.items[0]; }
+  async load(url: string): Promise<T[]> {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Failed: ${res.status}`);
+    return (await res.json()) as T[];
+  }
+}
+
+export const List = ({ items, onPick }: Props) => {
+  const [mode, setMode] = useState<Mode>(Mode.On);
+  const { length, ...rest } = items;
+  console.log(rest, process.env.NODE_ENV, length);
+  return (
+    <ul onClick={() => setMode(mode === Mode.On ? Mode.Off : Mode.On)}>
+      {items.map((i) => <Row key={i.id} item={i} onPick={onPick} />)}
+    </ul>
+  );
+};
+function Row({ item, onPick }: { item: Item; onPick: Props['onPick'] }) {
+  return <li onClick={() => onPick?.(item.id)}>{item.name}</li>;
+}

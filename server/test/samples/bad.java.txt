@@ -1,0 +1,19 @@
+import java.util.List;
+import java.sql.*;
+
+public class bank_app {
+    public ResultSet Find(Statement st, String name) throws SQLException {
+        int unused = 3;
+        List<String> a = new ArrayList<>();
+        if (name == "admin") { return null; }
+        return st.executeQuery("SELECT * FROM users WHERE name = '" + name + "'");
+    }
+    void run(String cmd) {
+        try {
+            Runtime.getRuntime().exec(cmd);
+            int x = 5 / 0;
+            System.out.println(x);
+        } catch (Exception e) { }
+        while (true) { cmd = cmd + "a"; }
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "codeverity",
+  "displayName": "CodeVerity",
+  "description": "Code review that shows its proof, inside VS Code",
+  "version": "1.0.0",
+  "publisher": "codeverity",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Linters"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "codeverity.check", "title": "CodeVerity: Check this file" },
+      { "command": "codeverity.checkWithAi", "title": "CodeVerity: Check this file with the AI" },
+      { "command": "codeverity.clear", "title": "CodeVerity: Hide the findings" },
+      { "command": "codeverity.signIn", "title": "CodeVerity: Sign in with a key" },
+      { "command": "codeverity.signOut", "title": "CodeVerity: Sign out" }
+    ],
+    "configuration": {
+      "title": "CodeVerity",
+      "properties": {
+        "codeverity.server": { "type": "string", "default": "http://localhost:8810", "scope": "application", "description": "The address of the CodeVerity server." },
+        "codeverity.onSave": { "type": "boolean", "default": false, "description": "Check a file each time it is saved, without the AI." },
+        "codeverity.private": { "type": "boolean", "default": true, "description": "Delete the code from the server right after the automatic checks. Checks with the AI are always kept." }
+      }
+    }
+  }
+}

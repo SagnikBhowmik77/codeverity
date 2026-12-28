@@ -1,0 +1,149 @@
+{
+ "python": {
+  "file": "marks.py",
+  "model": "gemini-3.6-flash",
+  "before": 88,
+  "after": 100,
+  "bad": "import os\n\ndef average(marks):\n    total = sum(marks)\n    return total / len(marks)\n\ndef passed(marks):\n    result = []\n    for i in range(1, len(marks)):\n        if marks[i] >= 40:\n            result.append(marks[i])\n    return result\n\ndef save(name):\n    os.system(\"echo \" + name + \" >> marks.txt\")",
+  "good": "def average(marks):\n    if not marks:\n        return 0\n    return sum(marks) / len(marks)\n\ndef passed(marks):\n    return [mark for mark in marks if mark >= 40]\n\ndef save(name):\n    with open(\"marks.txt\", \"a\", encoding=\"utf-8\") as file:\n        file.write(name + \"\\n\")",
+  "findings": [
+   {
+    "line": 5,
+    "severity": "high",
+    "source": "ai",
+    "issue": "The function crashes when given an empty list.",
+    "why": "When `marks` is empty, `len(marks)` is zero. Python cannot divide a number by zero, so it raises a `ZeroDivisionError` error and stops the program. An empty list is a list with no items inside it.",
+    "fix": "Return `0` if the `marks` list is empty before dividing.",
+    "quote": "return total / len(marks)"
+   },
+   {
+    "line": 9,
+    "severity": "high",
+    "source": "ai",
+    "issue": "The function skips the first mark in the list.",
+    "why": "Python list positions start at index `0`. An index is a number that tells Python which position in a list to look at. Starting `range` at `1` means `marks[0]` is never checked.",
+    "fix": "Start `range` at index `0` instead of `1`.",
+    "quote": "for i in range(1, len(marks)):"
+   },
+   {
+    "line": 15,
+    "severity": "high",
+    "source": "static",
+    "issue": "Starting a process with a shell, possible injection detected",
+    "why": "If the value comes from a user, they can run their own commands on your computer. (Ruff rule: S605)",
+    "fix": "Use subprocess.run() with a list of arguments.",
+    "quote": "os.system(\"echo \" + name + \" >> marks.txt\")"
+   },
+   {
+    "line": 11,
+    "severity": "info",
+    "source": "static",
+    "issue": "Use a list comprehension to create a transformed list",
+    "why": "A list comprehension is shorter and faster. (Ruff rule: PERF401)",
+    "fix": "Use [ ... for ... in ... ].",
+    "quote": "result.append(marks[i])"
+   }
+  ]
+ },
+ "javascript": {
+  "file": "cart.js",
+  "model": "gemini-3.1-flash-lite",
+  "before": 62,
+  "after": 100,
+  "bad": "export function total(items) {\n  let sum = 0;\n  for (let i = 0; i <= items.length; i++) {\n    sum += items[i].price;\n  }\n  return sum;\n}\n\nexport function discount(rule, sum) {\n  return eval(rule);\n}\n\nexport function show(name) {\n  document.body.innerHTML = '<h1>Thanks, ' + name + '</h1>';\n}",
+  "good": "export function total(items) {\n  let sum = 0;\n  for (const item of items) sum += item.price;\n  return sum;\n}\n\nexport function discount(percent, sum) {\n  return sum * (1 - percent / 100);\n}\n\nexport function show(name) {\n  const title = document.createElement('h1');\n  title.textContent = 'Thanks, ' + name;\n  document.body.append(title);\n}",
+  "findings": [
+   {
+    "line": 10,
+    "severity": "critical",
+    "source": "static",
+    "issue": "`eval` can be harmful",
+    "why": "If any part of that text comes from a user, they can run anything they like. (ESLint rule: no-eval)",
+    "fix": "Parse data with JSON.parse, or look functions up in an object.",
+    "quote": "return eval(rule);"
+   },
+   {
+    "line": 3,
+    "severity": "high",
+    "source": "ai",
+    "issue": "The loop attempts to access an index that is outside the array bounds.",
+    "why": "Arrays in JavaScript use indexes from 0 to length-1. Because this loop uses '<=' instead of '<', it tries to read a price from an item that does not exist at the final position, which causes an error.",
+    "fix": "Change the loop condition to use the less-than operator '<' instead of '<='.",
+    "quote": "for (let i = 0; i <= items.length; i++) {"
+   },
+   {
+    "line": 14,
+    "severity": "high",
+    "source": "static",
+    "issue": "HTML built from a value",
+    "why": "If the value comes from a user, they can add a script to your page (XSS). (ESLint rule: cv/html-injection)",
+    "fix": "Use textContent, or clean the HTML with a library such as DOMPurify.",
+    "quote": "document.body.innerHTML = '<h1>Thanks, ' + name + '</h1>';"
+   },
+   {
+    "line": 1,
+    "severity": "medium",
+    "source": "ai",
+    "issue": "The function does not check if the input is a valid array or if it is empty.",
+    "why": "If the 'items' input is null or undefined, the code will throw an error immediately instead of returning a safe default value like zero.",
+    "fix": "Check if 'items' exists and has a length before entering the loop.",
+    "quote": "export function total(items) {"
+   },
+   {
+    "line": 9,
+    "severity": "low",
+    "source": "static",
+    "issue": "'sum' is defined but never used",
+    "why": "It is never read, so it is either left over or a sign that something was forgotten. (ESLint rule: no-unused-vars)",
+    "fix": "Remove it, or use it where it was meant to be used.",
+    "quote": "export function discount(rule, sum) {"
+   }
+  ]
+ },
+ "java": {
+  "file": "Login.java",
+  "model": "gemini-3.1-flash-lite",
+  "before": 84,
+  "after": 100,
+  "bad": "import java.sql.*;\n\npublic class Login {\n    static boolean same(String given, String saved) {\n        return given == saved;\n    }\n\n    static ResultSet find(Connection db, String name) throws SQLException {\n        Statement query = db.createStatement();\n        return query.executeQuery(\"SELECT * FROM users WHERE name = '\" + name + \"'\");\n    }\n\n    static void close(Connection db) {\n        try { db.close(); } catch (SQLException e) { }\n    }\n}",
+  "good": "import java.sql.*;\n\npublic class Login {\n    static boolean same(String given, String saved) {\n        return given.equals(saved);\n    }\n\n    static ResultSet find(Connection db, String name) throws SQLException {\n        PreparedStatement query = db.prepareStatement(\"SELECT * FROM users WHERE name = ?\");\n        query.setString(1, name);\n        return query.executeQuery();\n    }\n\n    static void close(Connection db) throws SQLException {\n        db.close();\n    }\n}",
+  "findings": [
+   {
+    "line": 5,
+    "severity": "critical",
+    "source": "ai",
+    "issue": "The code uses the wrong operator to compare strings.",
+    "why": "In Java, the '==' operator checks if two objects are the same instance in memory, not if they contain the same text. This will fail for many strings, making your login logic incorrect.",
+    "fix": "Use the '.equals()' method instead of '==' to compare the content of two strings.",
+    "quote": "return given == saved;"
+   },
+   {
+    "line": 10,
+    "severity": "high",
+    "source": "static",
+    "issue": "SQL built by joining text",
+    "why": "If a value comes from a user, they can change the query and read or delete data (SQL injection).",
+    "fix": "Use a PreparedStatement with ? placeholders.",
+    "quote": "return query.executeQuery(\"SELECT * FROM users WHERE name = '\" + name + \"'\");"
+   },
+   {
+    "line": 9,
+    "severity": "medium",
+    "source": "ai",
+    "issue": "The database statement is created but never closed.",
+    "why": "Every 'Statement' object consumes database resources. If you create them repeatedly without closing them, your application will eventually run out of memory or exceed database connection limits.",
+    "fix": "Use a try-with-resources block or call '.close()' on the statement once you are finished with the 'ResultSet'.",
+    "quote": "Statement query = db.createStatement();"
+   },
+   {
+    "line": 14,
+    "severity": "medium",
+    "source": "static",
+    "issue": "This catch block is empty",
+    "why": "If something goes wrong, nobody will know.",
+    "fix": "Handle it, or at least log it.",
+    "quote": "try { db.close(); } catch (SQLException e) { }"
+   }
+  ]
+ }
+}

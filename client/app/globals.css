@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The Evidence design. Colours, type, corners, shadows and motion are all decided here and in
+   tailwind.config.ts. Yellow ("mark") belongs to evidence: numbered markers and marked lines.
+   Blue ("accent") is for links and what is chosen, black or yellow ("cta") for the main button. */
+:root {
+  color-scheme: light;
+  --page: 243 243 240;
+  --panel: 255 255 255;
+  --sunken: 233 233 229;
+  --line: 211 211 206;
+  --edge: 134 134 142;
+  --ink: 23 23 26;
+  --muted: 84 84 92;
+  --accent: 31 79 216;
+  --on-accent: 255 255 255;
+  --cta: 23 23 26;
+  --on-cta: 255 255 255;
+  --good: 15 100 54;
+  --danger: 176 36 12;
+  --warn: 136 74 0;
+  --data: 23 23 26;
+  --mark: 255 208 46;
+  --on-mark: 23 23 26;
+  --side: 23 23 26;
+  --side-on: 52 52 58;
+  --side-ink: 244 243 239;
+  --side-muted: 178 177 185;
+  --field: 255 208 46;
+  --field-ink: 23 23 26;
+  --paper: 255 255 255;
+  --paper-ink: 23 23 26;
+  --shadow: 0 1px 2px rgb(23 23 26 / 0.06);
+  --shadow-up: 0 12px 32px -8px rgb(23 23 26 / 0.28), 0 2px 6px rgb(23 23 26 / 0.08);
+  --quick: 120ms;
+  --calm: 240ms;
+  --slow: 600ms;
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --land: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+/* Dark twice: chosen by hand, or following the device when nothing was chosen. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: 19 19 22;
+  --panel: 29 29 33;
+  --sunken: 41 41 46;
+  --line: 60 60 67;
+  --edge: 128 128 138;
+  --ink: 243 242 238;
+  --muted: 178 177 185;
+  --accent: 150 181 255;
+  --on-accent: 19 19 22;
+  --cta: 255 208 46;
+  --on-cta: 23 23 26;
+  --good: 122 217 164;
+  --danger: 255 150 128;
+  --warn: 247 180 92;
+  --data: 243 242 238;
+  --mark: 255 208 46;
+  --on-mark: 23 23 26;
+  --side: 11 11 13;
+  --side-on: 38 38 43;
+  --side-ink: 244 243 239;
+  --side-muted: 170 169 177;
+  --field: 11 11 13;
+  --field-ink: 243 242 238;
+  --paper: 36 36 41;
+  --paper-ink: 243 242 238;
+  --shadow: none;
+  --shadow-up: 0 16px 40px -8px rgb(0 0 0 / 0.7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --page: 19 19 22;
+    --panel: 29 29 33;
+    --sunken: 41 41 46;
+    --line: 60 60 67;
+    --edge: 128 128 138;
+    --ink: 243 242 238;
+    --muted: 178 177 185;
+    --accent: 150 181 255;
+    --on-accent: 19 19 22;
+    --cta: 255 208 46;
+    --on-cta: 23 23 26;
+    --good: 122 217 164;
+    --danger: 255 150 128;
+    --warn: 247 180 92;
+    --data: 243 242 238;
+    --mark: 255 208 46;
+    --on-mark: 23 23 26;
+    --side: 11 11 13;
+    --side-on: 38 38 43;
+    --side-ink: 244 243 239;
+    --side-muted: 170 169 177;
+    --field: 11 11 13;
+    --field-ink: 243 242 238;
+    --paper: 36 36 41;
+    --paper-ink: 243 242 238;
+    --shadow: none;
+    --shadow-up: 0 16px 40px -8px rgb(0 0 0 / 0.7);
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-page font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-head;
+    text-wrap: balance;
+  }
+  h1 { @apply text-3xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-lg; }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-accent;
+  }
+  ::selection {
+    @apply bg-mark text-on-mark;
+  }
+  summary { @apply rounded; }
+  /* A learner has to see the characters that were really typed, so no >= drawn as one sign. */
+  code, pre, kbd, .font-mono { font-variant-ligatures: none; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded px-4 text-sm font-semibold transition-[background-color,border-color,transform] duration-100 active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-cta text-on-cta hover:bg-cta/85;
+  }
+  .btn-quiet {
+    @apply btn border border-edge bg-transparent text-ink hover:border-ink hover:bg-sunken;
+  }
+  .btn-danger {
+    @apply btn border border-danger text-danger hover:bg-danger/10;
+  }
+  .btn-mark {
+    @apply btn bg-mark text-on-mark hover:bg-mark/85;
+  }
+  .input {
+    @apply min-h-11 w-full rounded border border-edge bg-panel px-3 py-2 text-base text-ink transition-colors duration-100 placeholder:text-muted hover:border-ink disabled:opacity-50 aria-[invalid=true]:border-danger sm:text-sm;
+  }
+  select.input {
+    @apply appearance-none truncate pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2386868e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+  }
+  .panel {
+    @apply rounded-lg bg-panel p-5 shadow sm:p-6;
+  }
+  .link {
+    @apply font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .tabs {
+    @apply flex gap-1 overflow-x-auto border-b border-line sm:flex-wrap sm:overflow-visible;
+    scrollbar-width: none;
+  }
+  .tab {
+    @apply min-h-11 shrink-0 border-b-[3px] border-transparent px-3 text-sm font-semibold text-muted transition-colors duration-100 hover:text-ink aria-[current]:border-ink aria-[current]:text-ink;
+  }
+  .chip {
+    @apply min-h-11 rounded border border-edge px-3 text-sm font-semibold text-muted transition-colors duration-100 hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-page sm:min-h-10;
+  }
+  .key {
+    @apply inline-grid min-w-6 place-items-center rounded-sm border border-current px-1.5 font-mono text-xs leading-5 opacity-80;
+  }
+  .menu {
+    @apply z-40 rounded-lg border border-line bg-panel p-1.5 text-ink shadow-up;
+  }
+  .menu-item {
+    @apply flex min-h-11 w-full items-center gap-3 rounded px-3 text-left text-sm font-semibold hover:bg-sunken;
+  }
+  .bone {
+    @apply rounded bg-sunken;
+    animation: breathe 1.4s ease-in-out infinite alternate;
+  }
+  /* A numbered evidence marker. */
+  .tent {
+    @apply inline-grid shrink-0 place-items-center bg-mark font-head font-bold text-on-mark;
+    width: 1.55em;
+    height: 1.6em;
+    padding-top: 0.24em;
+    line-height: 1;
+    clip-path: polygon(21% 0, 79% 0, 100% 100%, 0 100%);
+  }
+  .on-side :focus-visible { @apply outline-mark; }
+}
+
+/* Large text is always in the heading font. */
+.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl { font-family: var(--font-head), 'Arial Narrow', sans-serif; }
+
+/* On the yellow of the landing page the logo swaps its colours. */
+.on-field { --logo: rgb(var(--field-ink)); --logo-tick: rgb(var(--field)); }
+:root[data-theme='dark'] .on-field { --logo: initial; --logo-tick: initial; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .on-field { --logo: initial; --logo-tick: initial; } }
+
+/* Numbers and marked lines inside the code editor. */
+.monaco-editor .cv-tent {
+  display: inline-block;
+  min-width: 20px;
+  height: 18px;
+  margin-left: 14px;
+  padding: 0 5px;
+  vertical-align: middle;
+  background: rgb(var(--mark));
+  color: rgb(var(--on-mark)) !important;
+  clip-path: polygon(21% 0, 79% 0, 100% 100%, 0 100%);
+  font: 700 15px/20px var(--font-head), sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+.monaco-editor .cv-tent-on { background: #17171a; color: #ffd02e !important; }
+.monaco-editor .cv-line { background: rgb(var(--mark) / 0.16); }
+.monaco-editor .cv-line-on { background: rgb(var(--mark) / 0.5); box-shadow: inset 4px 0 0 rgb(var(--mark)); }
+
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.45; } }
+@keyframes land { from { opacity: 0; transform: translateY(-28px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+.land { animation: land var(--slow) var(--land) backwards; }
+.rise { animation: rise var(--calm) var(--out) backwards; }
+.trace { stroke-dasharray: 1; animation: trace var(--slow) var(--out) backwards; }
+.grow { transform-origin: left; animation: grow var(--slow) var(--out) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* On paper, always the light colours. */
+@media print {
+  :root, :root[data-theme='dark'], :root:not([data-theme]) {
+    color-scheme: light;
+    --page: 255 255 255;
+    --panel: 255 255 255;
+    --sunken: 240 240 236;
+    --line: 211 211 206;
+    --edge: 134 134 142;
+    --ink: 23 23 26;
+    --muted: 84 84 92;
+    --accent: 31 79 216;
+    --on-accent: 255 255 255;
+    --cta: 23 23 26;
+    --on-cta: 255 255 255;
+    --good: 15 100 54;
+    --danger: 176 36 12;
+    --warn: 136 74 0;
+    --data: 23 23 26;
+    --mark: 255 208 46;
+    --on-mark: 23 23 26;
+    --side: 23 23 26;
+    --side-on: 52 52 58;
+    --side-ink: 244 243 239;
+    --side-muted: 178 177 185;
+    --field: 255 208 46;
+    --field-ink: 23 23 26;
+    --paper: 255 255 255;
+    --paper-ink: 23 23 26;
+    --shadow: none;
+  }
+  .panel { border: 1px solid rgb(var(--line)); }
+  .tent, .print-colour { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+}
+@keyframes scan { from { opacity: 1; transform: translateY(0); } 96% { opacity: 1; } to { opacity: 0; transform: translateY(100%); } }
+.scanner { animation: scan 1.4s linear; }

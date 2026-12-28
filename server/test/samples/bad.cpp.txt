@@ -1,0 +1,20 @@
+#include <cstdio>
+#include <cstring>
+
+int fill(const char* input) {
+    char name[8];
+    int unused = 0;
+    strcpy(name, input);
+    printf(input);
+    int* data = new int[10];
+    data[0] = 1;
+    if (int n = data[0]; n == 2) return n / 0;
+    system(input);
+    int* one = new int[3];
+    delete one;
+    std::vector<int> v;
+    std::cout << v.size();
+    char* p = NULL;
+    while (true) { p++; }
+    return 0;
+}
